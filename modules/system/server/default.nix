@@ -11,6 +11,8 @@
         network
         nvim
         tmux
+        immich
+        tailscale
       ];
 
     in

@@ -13,6 +13,8 @@
         tmux
         immich
         tailscale
+        dashboard
+        stremio
       ];
 
     in
@@ -56,7 +58,6 @@
       };
 
       environment.systemPackages = with pkgs; [
-        stremio-linux-shell
         rsync
       ];
     };

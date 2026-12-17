@@ -15,6 +15,8 @@
         tailscale
         dashboard
         stremio
+        # adguard
+        caddy
       ];
 
     in

@@ -8,18 +8,25 @@
         {
           name,
           port,
-          secure ? true,
+          href ? "https://${name}.${domain}",
+          ping ? href,
+          siteMonitor ? ping,
         }:
         {
-          inherit name port secure;
+          inherit
+            name
+            port
+            href
+            ping
+            siteMonitor
+            ;
           domain = "${name}.${domain}";
-          url = if secure then "https://${name}.${domain}" else "http://127.0.0.1:${toString port}";
         };
 
       glances = mkService {
         name = "glances";
         port = 61208;
-        secure = false;
+        href = "http://127.0.0.1:61208";
       };
 
       immich = mkService {
@@ -29,6 +36,8 @@
 
       stremio = mkService {
         name = "stremio";
+        href = "https://web.stremio.com";
+        ping = "http://127.0.0.1:11470";
         port = 11470;
       };
 
@@ -74,7 +83,7 @@
               {
                 Info.widget = {
                   type = "glances";
-                  url = glances.url;
+                  url = glances.href;
                   metric = "info";
                   chart = false;
                   version = 4;
@@ -83,7 +92,7 @@
               {
                 "CPU Temp".widget = {
                   type = "glances";
-                  url = glances.url;
+                  url = glances.href;
                   metric = "sensor:Package id 0";
                   chart = false;
                   version = 4;
@@ -92,7 +101,7 @@
               {
                 Processes.widget = {
                   type = "glances";
-                  url = glances.url;
+                  url = glances.href;
                   metric = "process";
                   chart = false;
                   version = 4;
@@ -101,7 +110,7 @@
               {
                 Network.widget = {
                   type = "glances";
-                  url = glances.url;
+                  url = glances.href;
                   metric = "network:enp2s0";
                   chart = false;
                   version = 4;
@@ -114,16 +123,16 @@
               {
                 Immich = {
                   icon = "immich.png";
-                  href = immich.url;
-                  siteMonitor = immich.url;
+                  href = immich.href;
+                  siteMonitor = immich.siteMonitor;
                   description = "Media Storage";
                 };
               }
               {
                 Stremio = {
                   icon = "stremio.png";
-                  href = stremio.url;
-                  ping = stremio.url;
+                  href = stremio.href;
+                  ping = stremio.ping;
                   description = "Streaming but better";
                 };
               }

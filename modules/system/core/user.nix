@@ -19,6 +19,7 @@
             "scanner"
             "lp"
             "root"
+            "samba"
           ];
         };
       };

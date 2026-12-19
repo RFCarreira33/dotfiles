@@ -17,6 +17,7 @@
         stremio
         # adguard
         caddy
+        samba
       ];
 
     in

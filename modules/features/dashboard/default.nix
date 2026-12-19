@@ -41,6 +41,11 @@
         port = 11470;
       };
 
+      filebrowser = mkService {
+        name = "filebrowser";
+        port = 8080;
+      };
+
       adguard = mkService {
         name = "adguard";
         port = 3003;
@@ -134,6 +139,14 @@
                   href = stremio.href;
                   ping = stremio.ping;
                   description = "Streaming but better";
+                };
+              }
+              {
+                FileBrowser = {
+                  icon = "filebrowser.png";
+                  href = filebrowser.href;
+                  ping = filebrowser.ping;
+                  description = "Samba File Web Manager";
                 };
               }
               # {

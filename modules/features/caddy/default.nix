@@ -30,6 +30,9 @@
         virtualHosts."immich.${domain}".extraConfig = ''
           reverse_proxy 127.0.0.1:2283
         '';
+        virtualHosts."filebrowser.${domain}".extraConfig = ''
+          reverse_proxy 127.0.0.1:8080
+        '';
       };
 
       systemd.services.caddy.serviceConfig.EnvironmentFile = [

@@ -20,6 +20,7 @@
             "lp"
             "root"
             "samba"
+            "filebrowser"
           ];
         };
       };

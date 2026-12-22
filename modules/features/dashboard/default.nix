@@ -51,6 +51,11 @@
         port = 8090;
       };
 
+      budget = mkService {
+        name = "budget";
+        port = 8090;
+      };
+
       adguard = mkService {
         name = "adguard";
         port = 3003;
@@ -155,11 +160,19 @@
                 };
               }
               {
-                Monitor = {
+                Beszel = {
                   icon = "beszel.png";
                   href = beszel.href;
                   ping = beszel.ping;
                   description = "System Monitor details";
+                };
+              }
+              {
+                ActualBudget = {
+                  icon = "actual-budget.png";
+                  href = budget.href;
+                  ping = budget.ping;
+                  description = "Budgeting app";
                 };
               }
               # {

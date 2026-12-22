@@ -19,6 +19,7 @@
         caddy
         samba
         beszel
+        actual-budget
       ];
 
     in

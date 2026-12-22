@@ -1,9 +1,18 @@
-{ ... }: {
+{ lib, ... }: {
   flake.nixosModules.caddy =
     { pkgs, ... }:
     let
       default_email = "rodrigocarreira33@gmail.com";
       domain = "rfcarreira33.com";
+
+      services = {
+        home = 8082;
+        stremio = 11470;
+        immich = 2283;
+        filebrowser = 8080;
+        beszel = 8090;
+        budget = 8091;
+      };
     in
     {
       services.caddy = {
@@ -21,21 +30,14 @@
           acme_dns cloudflare {env.CLOUDFLARE_DNS_API_TOKEN}
         '';
 
-        virtualHosts."home.${domain}".extraConfig = ''
-          reverse_proxy 127.0.0.1:8082
-        '';
-        virtualHosts."stremio.${domain}".extraConfig = ''
-          reverse_proxy 127.0.0.1:11470
-        '';
-        virtualHosts."immich.${domain}".extraConfig = ''
-          reverse_proxy 127.0.0.1:2283
-        '';
-        virtualHosts."filebrowser.${domain}".extraConfig = ''
-          reverse_proxy 127.0.0.1:8080
-        '';
-        virtualHosts."beszel.${domain}".extraConfig = ''
-          reverse_proxy 127.0.0.1:8090
-        '';
+        virtualHosts = lib.mapAttrs' (
+          name: port:
+          lib.nameValuePair "${name}.${domain}" {
+            extraConfig = ''
+              reverse_proxy 127.0.0.1:${toString port}
+            '';
+          }
+        ) services;
       };
 
       systemd.services.caddy.serviceConfig.EnvironmentFile = [

@@ -18,6 +18,7 @@
         # adguard
         caddy
         samba
+        beszel
       ];
 
     in

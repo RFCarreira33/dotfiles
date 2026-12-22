@@ -33,6 +33,9 @@
         virtualHosts."filebrowser.${domain}".extraConfig = ''
           reverse_proxy 127.0.0.1:8080
         '';
+        virtualHosts."beszel.${domain}".extraConfig = ''
+          reverse_proxy 127.0.0.1:8090
+        '';
       };
 
       systemd.services.caddy.serviceConfig.EnvironmentFile = [

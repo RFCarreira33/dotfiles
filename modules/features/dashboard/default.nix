@@ -46,6 +46,11 @@
         port = 8080;
       };
 
+      beszel = mkService {
+        name = "beszel";
+        port = 8090;
+      };
+
       adguard = mkService {
         name = "adguard";
         port = 3003;
@@ -147,6 +152,14 @@
                   href = filebrowser.href;
                   ping = filebrowser.ping;
                   description = "Samba File Web Manager";
+                };
+              }
+              {
+                Monitor = {
+                  icon = "beszel.png";
+                  href = beszel.href;
+                  ping = beszel.ping;
+                  description = "System Monitor details";
                 };
               }
               # {

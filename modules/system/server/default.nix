@@ -37,10 +37,6 @@
 
       services.openssh = {
         enable = true;
-        # settings = {
-        #   PasswordAuthentication = false;
-        #   PermitRootLogin = "no";
-        # };
       };
 
       virtualisation.docker.enable = true;
@@ -60,6 +56,10 @@
           dates = "weekly";
           options = "--delete-older-than 10d";
         };
+      };
+
+      users.groups.storage = {
+        gid = 2000;
       };
 
       environment.systemPackages = with pkgs; [

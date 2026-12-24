@@ -10,7 +10,7 @@
         enable = true;
         openFirewall = true;
         smartmon.enable = true;
-        environmentFile = "/etc/beszel-agent.env";
+        environmentFile = "/etc/secrets/beszel-agent.env";
       };
     };
   };

@@ -1,8 +1,9 @@
 { ... }: {
   flake.nixosModules.samba = { pkgs, lib, ... }: {
+    users.users.filebrowser.extraGroups = [ "storage" ];
     services =
       let
-        samba_folder = "/mnt/smb_share/";
+        samba_folder = "/mnt/hdd/smb_share/";
       in
       {
         samba = {
@@ -19,7 +20,6 @@
             };
 
             smb_share = {
-              # TODO: change after we hardware swap
               "path" = samba_folder;
               "create mask" = "0644";
               "directory mask" = "0755";
@@ -45,7 +45,6 @@
 
         filebrowser = {
           enable = true;
-          user = "rofis";
           openFirewall = true;
           settings = {
             root = samba_folder;

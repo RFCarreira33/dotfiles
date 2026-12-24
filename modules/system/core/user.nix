@@ -21,6 +21,7 @@
             "root"
             "samba"
             "filebrowser"
+            "immich"
           ];
         };
       };

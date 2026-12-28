@@ -22,7 +22,5 @@
         RestartSec = 5;
       };
     };
-
-    users.users."rofis".linger = true;
   };
 }

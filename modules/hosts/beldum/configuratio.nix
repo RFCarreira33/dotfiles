@@ -24,7 +24,7 @@
       services = {
         undervolt = {
           enable = true;
-          coreOffset = -100;
+          coreOffset = -80;
           gpuOffset = -50;
         };
       };

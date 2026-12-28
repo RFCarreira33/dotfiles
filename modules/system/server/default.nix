@@ -20,6 +20,8 @@
         samba
         beszel
         actual-budget
+        spotify-stream
+        # spotify
       ];
 
     in
@@ -80,5 +82,7 @@
       environment.systemPackages = with pkgs; [
         rsync
       ];
+
+      users.users."rofis".linger = true;
     };
 }

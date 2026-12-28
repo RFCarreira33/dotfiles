@@ -20,5 +20,13 @@
           libvdpau-va-gl
         ];
       };
+
+      services = {
+        undervolt = {
+          enable = true;
+          coreOffset = -100;
+          gpuOffset = -50;
+        };
+      };
     };
 }

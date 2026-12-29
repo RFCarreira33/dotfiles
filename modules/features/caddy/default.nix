@@ -12,6 +12,7 @@
         filebrowser = 8080;
         beszel = 8090;
         budget = 8091;
+        spotify = 8000;
       };
     in
     {
